@@ -116,6 +116,9 @@ struct FilterChip: View {
                 )
         }
         .buttonStyle(.plain)
+        // Announce selection state for assistive technologies.
+        .accessibilityLabel(Text(title))
+        .accessibilityValue(Text(isSelected ? "Selected" : "Not selected"))
     }
 }
 
@@ -166,6 +169,10 @@ struct ChildAvatarCard: View {
             .shadow(color: .black.opacity(isSelected ? 0.10 : 0.05), radius: 12, x: 0, y: 6)
         }
         .buttonStyle(.plain)
+        // Provide a single accessible label for the child card.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("\(child.name), \(child.ageInYears == 1 ? "1 year" : "\(child.ageInYears) years")"))
+        .accessibilityValue(Text(isSelected ? "Selected" : "Not selected"))
     }
 }
 
@@ -184,6 +191,8 @@ struct StatCard: View {
                     .frame(width: 44, height: 44)
                     .background(color.opacity(0.12))
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    // Avoid repeating decorative icon labels.
+                    .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title)
@@ -197,6 +206,8 @@ struct StatCard: View {
                 Spacer(minLength: 0)
             }
         }
+        // Combine text so VoiceOver reads the card as one element.
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -218,6 +229,7 @@ struct HomeCard: View {
                         .frame(width: 44, height: 44)
                         .background(color.opacity(0.12))
                         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .accessibilityHidden(true)
 
                     VStack(alignment: .leading, spacing: 3) {
                         Text(title)
@@ -238,11 +250,15 @@ struct HomeCard: View {
                             .background(Color.red)
                             .foregroundStyle(.white)
                             .clipShape(Capsule(style: .continuous))
+                                // Badge is conveyed via the card accessibility value.
+                            .accessibilityHidden(true)
                     }
 
                     Image(systemName: "chevron.right")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.secondary)
+                        // Chevron is decorative for navigation.
+                        .accessibilityHidden(true)
                 }
 
                 Divider()
@@ -255,6 +271,9 @@ struct HomeCard: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
+        // Combine content and add an optional unread count value.
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(Text(badgeCount > 0 ? "Unread count \(badgeCount)" : ""))
     }
 }
 

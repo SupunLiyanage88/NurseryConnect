@@ -12,7 +12,7 @@ import SwiftData
 struct NurseryConnectApp: App {
     var body: some Scene {
         WindowGroup {
-            NurseryConnectRootView()
+            RootNavigationView()
         }
         .modelContainer(for: [Child.self, DiaryEntry.self, Incident.self])
     }

@@ -14,6 +14,8 @@ import Combine
 final class AppState: ObservableObject {
     @Published var children: [Child] = []
     @Published var selectedChild: Child?
+    // Tracks the active tab to support keyboard shortcuts and shared routing.
+    @Published var selectedTab: AppTab = .home
 
     func refreshChildren(using dataManager: DataManager) {
         let fetchedChildren = dataManager.fetchChildren()
@@ -26,4 +28,11 @@ final class AppState: ObservableObject {
 
         selectedChild = fetchedChildren.first
     }
+}
+
+// Shared tab identifiers for consistent routing across iPhone and iPad.
+enum AppTab: Hashable {
+    case home
+    case diary
+    case incidents
 }

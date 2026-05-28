@@ -67,6 +67,8 @@ struct DiaryScreen: View {
                     }
                 } label: {
                     Image(systemName: "line.3.horizontal.decrease.circle")
+                        // Clarify the purpose of the icon-only control.
+                        .accessibilityLabel(Text("Filter diary entries"))
                 }
             }
         }
