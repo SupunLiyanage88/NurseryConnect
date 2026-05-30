@@ -44,6 +44,28 @@ class DataManager: ObservableObject {
         )
         return (try? modelContext.fetch(descriptor)) ?? []
     }
+
+    func fetchDiaryEntries(for child: Child, on date: Date) -> [DiaryEntry] {
+        let entries = fetchDiaryEntries(for: child)
+        let calendar = Calendar.current
+        return entries.filter { calendar.isDate($0.timestamp, inSameDayAs: date) }
+    }
+
+    func fetchIncidents(for child: Child, on date: Date) -> [Incident] {
+        let incidents = fetchIncidents(for: child)
+        let calendar = Calendar.current
+        return incidents.filter { calendar.isDate($0.date, inSameDayAs: date) }
+    }
+
+    func fetchDiaryEntries(for child: Child, from startDate: Date, to endDate: Date) -> [DiaryEntry] {
+        let entries = fetchDiaryEntries(for: child)
+        return entries.filter { $0.timestamp >= startDate && $0.timestamp <= endDate }
+    }
+
+    func fetchIncidents(for child: Child, from startDate: Date, to endDate: Date) -> [Incident] {
+        let incidents = fetchIncidents(for: child)
+        return incidents.filter { $0.date >= startDate && $0.date <= endDate }
+    }
     
     func acknowledgeIncident(_ incident: Incident) {
         incident.acknowledge()

@@ -26,6 +26,11 @@ struct KeyboardShortcuts: View {
                 appState.selectedTab = .incidents
             }
             .keyboardShortcut("3", modifiers: .command)
+
+            Button("Reports") {
+                appState.selectedTab = .reports
+            }
+            .keyboardShortcut("4", modifiers: .command)
         }
         // Keep buttons invisible while still registering shortcuts.
         .opacity(0.01)

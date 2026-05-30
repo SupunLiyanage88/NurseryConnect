@@ -35,4 +35,5 @@ enum AppTab: Hashable {
     case home
     case diary
     case incidents
+    case reports
 }

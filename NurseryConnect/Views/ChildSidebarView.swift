@@ -13,6 +13,17 @@ struct ChildSidebarView: View {
     var body: some View {
         List {
             Section {
+                sidebarTabButton(title: "Home", systemImage: "house.fill", tab: .home)
+                sidebarTabButton(title: "Diary", systemImage: "book.pages.fill", tab: .diary)
+                sidebarTabButton(title: "Incidents", systemImage: "exclamationmark.shield.fill", tab: .incidents)
+                sidebarTabButton(title: "Reports", systemImage: "doc.text.magnifyingglass", tab: .reports)
+            } header: {
+                Text("Sections")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+
+            Section {
                 ForEach(appState.children) { child in
                     Button {
                         appState.selectedChild = child
@@ -36,6 +47,22 @@ struct ChildSidebarView: View {
         .listStyle(.sidebar)
         .navigationTitle("Children")
         .overlay(emptyStateView)
+    }
+
+    private func sidebarTabButton(title: String, systemImage: String, tab: AppTab) -> some View {
+        let isSelected = appState.selectedTab == tab
+
+        return Button {
+            appState.selectedTab = tab
+        } label: {
+            Label(title, systemImage: systemImage)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(isSelected ? Color("PrimaryTeal") : .primary)
+                .padding(.vertical, 6)
+        }
+        .buttonStyle(.plain)
+        .listRowBackground(isSelected ? Color("PrimaryTeal").opacity(0.12) : Color.clear)
+        .accessibilityValue(Text(isSelected ? "Selected" : "Not selected"))
     }
 
     // Keep a simple empty state when no children are loaded yet.

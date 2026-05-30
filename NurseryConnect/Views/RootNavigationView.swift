@@ -60,6 +60,10 @@ struct RootNavigationView: View {
             NavigationStack {
                 IncidentsListScreen()
             }
+        case .reports:
+            NavigationStack {
+                ReportsScreen()
+            }
         }
     }
 }

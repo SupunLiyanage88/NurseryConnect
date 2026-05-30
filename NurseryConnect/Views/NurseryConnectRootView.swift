@@ -34,6 +34,14 @@ struct NurseryConnectRootView: View {
                 Label("Incidents", systemImage: "exclamationmark.shield.fill")
             }
             .tag(AppTab.incidents)
+
+            NavigationStack {
+                ReportsScreen()
+            }
+            .tabItem {
+                Label("Reports", systemImage: "doc.text.magnifyingglass")
+            }
+            .tag(AppTab.reports)
         }
         .tint(Color("PrimaryTeal"))
         .toolbarBackground(.ultraThinMaterial, for: .tabBar)
