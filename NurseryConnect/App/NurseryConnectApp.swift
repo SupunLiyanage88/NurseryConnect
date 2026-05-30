@@ -10,6 +10,7 @@ import SwiftData
 
 @main
 struct NurseryConnectApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var reportWindowState = ReportWindowState()
 
     var body: some Scene {

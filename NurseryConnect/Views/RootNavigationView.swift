@@ -36,6 +36,7 @@ struct RootNavigationView: View {
         .task {
             dataManager.setup(modelContext: modelContext)
             appState.refreshChildren(using: dataManager)
+            WatchConnectivityPhoneManager.shared.configure(appState: appState, dataManager: dataManager)
         }
     }
 
