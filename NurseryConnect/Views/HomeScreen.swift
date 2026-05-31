@@ -25,6 +25,7 @@ struct HomeScreen: View {
                     childSelectorView
 
                     if let child = selectedChild {
+                        weeklyInsightsSection
                         snapshotGrid(for: child)
                         diaryPreviewCard(for: child)
                         incidentsCard(for: child)
@@ -76,6 +77,8 @@ struct HomeScreen: View {
                         .frame(width: 46, height: 46)
                         .background(.thinMaterial)
                         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        // Decorative icon should not be announced by VoiceOver.
+                        .accessibilityHidden(true)
                 }
 
                 HStack(spacing: 10) {
@@ -150,8 +153,8 @@ struct HomeScreen: View {
 
             LazyVGrid(
                 columns: [
-                    GridItem(.flexible(), spacing: 14),
-                    GridItem(.flexible(), spacing: 14)
+                    // Use adaptive columns so cards scale on iPad widths.
+                    GridItem(.adaptive(minimum: 160), spacing: 14)
                 ],
                 spacing: 14
             ) {
@@ -211,6 +214,19 @@ struct HomeScreen: View {
             )
         }
         .buttonStyle(.plain)
+    }
+
+    // Weekly insights appear above the snapshot cards for a quick glance.
+    private var weeklyInsightsSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeaderView(
+                title: "Weekly Insights",
+                subtitle: "Last 7 days"
+            )
+
+            WeeklyInsightsView()
+                .frame(maxWidth: .infinity)
+        }
     }
 
     private var selectedChild: Child? {

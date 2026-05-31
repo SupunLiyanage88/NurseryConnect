@@ -6,21 +6,18 @@
 //
 
 import SwiftUI
-import SwiftData
-
 struct NurseryConnectRootView: View {
-    @Environment(\.modelContext) private var modelContext
-    @StateObject private var dataManager = DataManager()
-    @StateObject private var appState = AppState()
+    @EnvironmentObject private var appState: AppState
 
     var body: some View {
-        TabView {
+        TabView(selection: $appState.selectedTab) {
             NavigationStack {
                 HomeScreen()
             }
             .tabItem {
                 Label("Home", systemImage: "house.fill")
             }
+            .tag(AppTab.home)
 
             NavigationStack {
                 DiaryScreen()
@@ -28,6 +25,7 @@ struct NurseryConnectRootView: View {
             .tabItem {
                 Label("Diary", systemImage: "book.pages.fill")
             }
+            .tag(AppTab.diary)
 
             NavigationStack {
                 IncidentsListScreen()
@@ -35,15 +33,19 @@ struct NurseryConnectRootView: View {
             .tabItem {
                 Label("Incidents", systemImage: "exclamationmark.shield.fill")
             }
+            .tag(AppTab.incidents)
+
+            NavigationStack {
+                ReportsScreen()
+            }
+            .tabItem {
+                Label("Reports", systemImage: "doc.text.magnifyingglass")
+            }
+            .tag(AppTab.reports)
         }
         .tint(Color("PrimaryTeal"))
         .toolbarBackground(.ultraThinMaterial, for: .tabBar)
         .toolbarBackground(.visible, for: .tabBar)
-        .environmentObject(dataManager)
-        .environmentObject(appState)
-        .task {
-            dataManager.setup(modelContext: modelContext)
-            appState.refreshChildren(using: dataManager)
-        }
+        // Keep data wiring in RootNavigationView to avoid duplicate setup.
     }
 }
