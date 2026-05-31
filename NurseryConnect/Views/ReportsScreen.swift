@@ -303,35 +303,111 @@ struct ReportsScreen: View {
     }
 
     private var reportActionsSection: some View {
-        SurfaceCard(tint: Color("PrimaryTeal")) {
-            VStack(alignment: .leading, spacing: 12) {
+        let hasSummary = summary != nil
+        let latestReport = savedReports.first
+
+        return SurfaceCard(tint: Color("PrimaryTeal")) {
+            VStack(alignment: .leading, spacing: 14) {
                 SectionHeaderView(
                     title: "Report actions",
                     subtitle: "Generate and share"
                 )
 
-                HStack(spacing: 12) {
-                    Button {
-                        generatePDF()
-                    } label: {
-                        Label(isExporting ? "Generating..." : "Generate PDF", systemImage: "doc.badge.plus")
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .disabled(summary == nil || isExporting)
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .top, spacing: 12) {
+                        actionCard(
+                            title: "Generate PDF",
+                            subtitle: "Create a printable report",
+                            systemImage: "doc.badge.plus",
+                            tint: Color("PrimaryTeal")
+                        ) {
+                            Button {
+                                generatePDF()
+                            } label: {
+                                Label(isExporting ? "Generating..." : "Generate", systemImage: "doc.badge.plus")
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .controlSize(.large)
+                            .disabled(!hasSummary || isExporting)
+                        }
 
-                    Button {
-                        openReportWindow()
-                    } label: {
-                        Label("Open in New Window", systemImage: "uiwindow.split.2x1")
+                        actionCard(
+                            title: "Open report",
+                            subtitle: "See the report in a new window",
+                            systemImage: "uiwindow.split.2x1",
+                            tint: .orange
+                        ) {
+                            Button {
+                                openReportWindow()
+                            } label: {
+                                Label("Open", systemImage: "uiwindow.split.2x1")
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.bordered)
+                            .controlSize(.large)
+                            .disabled(!hasSummary)
+                        }
                     }
-                    .buttonStyle(.bordered)
-                    .disabled(summary == nil)
 
-                    if let latest = savedReports.first {
-                        ShareLink(item: latest) {
-                            Label("Share latest", systemImage: "square.and.arrow.up")
+                    VStack(alignment: .leading, spacing: 12) {
+                        actionCard(
+                            title: "Generate PDF",
+                            subtitle: "Create a printable report",
+                            systemImage: "doc.badge.plus",
+                            tint: Color("PrimaryTeal")
+                        ) {
+                            Button {
+                                generatePDF()
+                            } label: {
+                                Label(isExporting ? "Generating..." : "Generate", systemImage: "doc.badge.plus")
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .controlSize(.large)
+                            .disabled(!hasSummary || isExporting)
+                        }
+
+                        actionCard(
+                            title: "Open report",
+                            subtitle: "See the report in a new window",
+                            systemImage: "uiwindow.split.2x1",
+                            tint: .orange
+                        ) {
+                            Button {
+                                openReportWindow()
+                            } label: {
+                                Label("Open", systemImage: "uiwindow.split.2x1")
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.bordered)
+                            .controlSize(.large)
+                            .disabled(!hasSummary)
+                        }
+                    }
+                }
+
+                actionCard(
+                    title: "Share latest",
+                    subtitle: latestReport?.lastPathComponent ?? "Generate a report to share",
+                    systemImage: "square.and.arrow.up",
+                    tint: .blue
+                ) {
+                    if let latestReport {
+                        ShareLink(item: latestReport) {
+                            Label("Share", systemImage: "square.and.arrow.up")
+                                .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.bordered)
+                        .controlSize(.large)
+                    } else {
+                        Button {} label: {
+                            Label("Share", systemImage: "square.and.arrow.up")
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.large)
+                        .disabled(true)
                     }
                 }
 
@@ -340,6 +416,39 @@ struct ReportsScreen: View {
                         .font(.caption)
                         .foregroundStyle(.red)
                 }
+            }
+        }
+    }
+
+    private func actionCard<Content: View>(
+        title: String,
+        subtitle: String,
+        systemImage: String,
+        tint: Color,
+        @ViewBuilder content: @escaping () -> Content
+    ) -> some View {
+        SurfaceCard(tint: tint) {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(alignment: .top, spacing: 10) {
+                    Image(systemName: systemImage)
+                        .font(.title3.weight(.semibold))
+                        .foregroundStyle(tint)
+                        .frame(width: 36, height: 36)
+                        .background(tint.opacity(0.12))
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(title)
+                            .font(.subheadline.weight(.semibold))
+                        Text(subtitle)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(2)
+                    }
+                    Spacer(minLength: 0)
+                }
+
+                content()
             }
         }
     }
