@@ -2,7 +2,7 @@
 //  ContentView.swift
 //  NurseryConnectWatch
 //
-//  Created by Copilot.
+//  Created by Supun Liyanage on 5/29/26.
 //
 
 #if os(watchOS)
@@ -36,12 +36,18 @@ struct WatchContentView: View {
             .navigationTitle(navigationTitle)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    Button {
-                        connectivityManager.requestStatus()
-                    } label: {
-                        Image(systemName: "arrow.clockwise")
+                    if connectivityManager.isLoading {
+                        ProgressView()
+                            .controlSize(.mini)
+                            .accessibilityLabel("Loading")
+                    } else {
+                        Button {
+                            connectivityManager.requestStatus()
+                        } label: {
+                            Image(systemName: "arrow.clockwise")
+                        }
+                        .accessibilityLabel("Refresh")
                     }
-                    .accessibilityLabel("Refresh")
                 }
             }
         }
@@ -88,11 +94,16 @@ private struct EmptyStateView: View {
         VStack(spacing: 8) {
             Image(systemName: "figure.child")
                 .font(.title2)
-            Text("No status yet")
+            Text("No child status yet")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
+            Text("Open the iPhone app and add a child.")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(.horizontal, 10)
     }
 }
 

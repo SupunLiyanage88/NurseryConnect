@@ -23,12 +23,27 @@ final class NurseryConnectWatch_Watch_AppUITests: XCTestCase {
     }
 
     @MainActor
-    func testExample() throws {
-        // UI tests must launch the application that they test.
+    func testShowsChildrenList() throws {
         let app = XCUIApplication()
+        app.launchArguments = ["ui-testing"]
         app.launch()
 
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
+        XCTAssertTrue(app.staticTexts["Ava"].waitForExistence(timeout: 2))
+        XCTAssertTrue(app.staticTexts["Liam"].exists)
+    }
+
+    @MainActor
+    func testNavigatesToChildDetail() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["ui-testing"]
+        app.launch()
+
+        let avaCell = app.staticTexts["Ava"]
+        XCTAssertTrue(avaCell.waitForExistence(timeout: 2))
+        avaCell.tap()
+
+        XCTAssertTrue(app.staticTexts["Ava"].waitForExistence(timeout: 2))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Updated'")).firstMatch.exists)
     }
 
     @MainActor

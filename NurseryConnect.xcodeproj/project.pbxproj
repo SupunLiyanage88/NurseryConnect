@@ -32,7 +32,7 @@
 			remoteGlobalIDString = D913EAAF2FCB40850033A54B;
 			remoteInfo = "NurseryConnectWatch Watch App";
 		};
-		D9751D7E2FC83B4300DD01BB /* PBXContainerItemProxy */ = {
+		D9CA135A2FCC559C008F6E13 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 769F453D2F7F12210004EA85 /* Project object */;
 			proxyType = 1;
@@ -60,7 +60,8 @@
 		D913EAB02FCB40850033A54B /* NurseryConnectWatch Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "NurseryConnectWatch Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		D913EABC2FCB408B0033A54B /* NurseryConnectWatch Watch AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "NurseryConnectWatch Watch AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		D913EAC62FCB408B0033A54B /* NurseryConnectWatch Watch AppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "NurseryConnectWatch Watch AppUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		D9751D7A2FC83B4300DD01BB /* NurseryConnectTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NurseryConnectTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D9CA13562FCC559C008F6E13 /* NurseryConnectTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NurseryConnectTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D9CA135F2FCC55F9008F6E13 /* NurseryConnect.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = NurseryConnect.xctestplan; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -68,16 +69,10 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				NurseryConnectWatchApp.swift,
-				WatchContentView.swift,
 				WatchConnectivityManager.swift,
+				WatchContentView.swift,
 			);
 			target = 769F45442F7F12210004EA85 /* NurseryConnect */;
-		};
-		D913EAE02FCB41450033A54B /* Exceptions for "NurseryConnectWatch Watch App" folder in "NurseryConnectWatch Watch App" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-			);
-			target = D913EAAF2FCB40850033A54B /* NurseryConnectWatch Watch App */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -91,7 +86,6 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				D913EADF2FCB41450033A54B /* Exceptions for "NurseryConnectWatch Watch App" folder in "NurseryConnect" target */,
-				D913EAE02FCB41450033A54B /* Exceptions for "NurseryConnectWatch Watch App" folder in "NurseryConnectWatch Watch App" target */,
 			);
 			path = "NurseryConnectWatch Watch App";
 			sourceTree = "<group>";
@@ -104,6 +98,11 @@
 		D913EAC92FCB408B0033A54B /* NurseryConnectWatch Watch AppUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "NurseryConnectWatch Watch AppUITests";
+			sourceTree = "<group>";
+		};
+		D9CA13572FCC559C008F6E13 /* NurseryConnectTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = NurseryConnectTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -137,7 +136,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		D9751D772FC83B4300DD01BB /* Frameworks */ = {
+		D9CA13532FCC559C008F6E13 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -150,10 +149,12 @@
 		769F453C2F7F12210004EA85 = {
 			isa = PBXGroup;
 			children = (
+				D9CA135F2FCC55F9008F6E13 /* NurseryConnect.xctestplan */,
 				769F45472F7F12210004EA85 /* NurseryConnect */,
 				D913EAB12FCB40850033A54B /* NurseryConnectWatch Watch App */,
 				D913EABF2FCB408B0033A54B /* NurseryConnectWatch Watch AppTests */,
 				D913EAC92FCB408B0033A54B /* NurseryConnectWatch Watch AppUITests */,
+				D9CA13572FCC559C008F6E13 /* NurseryConnectTests */,
 				769F45462F7F12210004EA85 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -162,10 +163,10 @@
 			isa = PBXGroup;
 			children = (
 				769F45452F7F12210004EA85 /* NurseryConnect.app */,
-				D9751D7A2FC83B4300DD01BB /* NurseryConnectTests.xctest */,
 				D913EAB02FCB40850033A54B /* NurseryConnectWatch Watch App.app */,
 				D913EABC2FCB408B0033A54B /* NurseryConnectWatch Watch AppTests.xctest */,
 				D913EAC62FCB408B0033A54B /* NurseryConnectWatch Watch AppUITests.xctest */,
+				D9CA13562FCC559C008F6E13 /* NurseryConnectTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -265,24 +266,27 @@
 			productReference = D913EAC62FCB408B0033A54B /* NurseryConnectWatch Watch AppUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
-		D9751D792FC83B4300DD01BB /* NurseryConnectTests */ = {
+		D9CA13552FCC559C008F6E13 /* NurseryConnectTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = D9751D802FC83B4300DD01BB /* Build configuration list for PBXNativeTarget "NurseryConnectTests" */;
+			buildConfigurationList = D9CA135E2FCC559D008F6E13 /* Build configuration list for PBXNativeTarget "NurseryConnectTests" */;
 			buildPhases = (
-				D9751D762FC83B4300DD01BB /* Sources */,
-				D9751D772FC83B4300DD01BB /* Frameworks */,
-				D9751D782FC83B4300DD01BB /* Resources */,
+				D9CA13522FCC559C008F6E13 /* Sources */,
+				D9CA13532FCC559C008F6E13 /* Frameworks */,
+				D9CA13542FCC559C008F6E13 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				D9751D7F2FC83B4300DD01BB /* PBXTargetDependency */,
+				D9CA135B2FCC559C008F6E13 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D9CA13572FCC559C008F6E13 /* NurseryConnectTests */,
 			);
 			name = NurseryConnectTests;
 			packageProductDependencies = (
 			);
 			productName = NurseryConnectTests;
-			productReference = D9751D7A2FC83B4300DD01BB /* NurseryConnectTests.xctest */;
+			productReference = D9CA13562FCC559C008F6E13 /* NurseryConnectTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
@@ -309,7 +313,7 @@
 						CreatedOnToolsVersion = 26.3;
 						TestTargetID = D913EAAF2FCB40850033A54B;
 					};
-					D9751D792FC83B4300DD01BB = {
+					D9CA13552FCC559C008F6E13 = {
 						CreatedOnToolsVersion = 26.3;
 						TestTargetID = 769F45442F7F12210004EA85;
 					};
@@ -330,10 +334,10 @@
 			projectRoot = "";
 			targets = (
 				769F45442F7F12210004EA85 /* NurseryConnect */,
-				D9751D792FC83B4300DD01BB /* NurseryConnectTests */,
 				D913EAAF2FCB40850033A54B /* NurseryConnectWatch Watch App */,
 				D913EABB2FCB408B0033A54B /* NurseryConnectWatch Watch AppTests */,
 				D913EAC52FCB408B0033A54B /* NurseryConnectWatch Watch AppUITests */,
+				D9CA13552FCC559C008F6E13 /* NurseryConnectTests */,
 			);
 		};
 /* End PBXProject section */
@@ -367,7 +371,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		D9751D782FC83B4300DD01BB /* Resources */ = {
+		D9CA13542FCC559C008F6E13 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -405,7 +409,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		D9751D762FC83B4300DD01BB /* Sources */ = {
+		D9CA13522FCC559C008F6E13 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -430,10 +434,10 @@
 			target = D913EAAF2FCB40850033A54B /* NurseryConnectWatch Watch App */;
 			targetProxy = D913EACE2FCB408B0033A54B /* PBXContainerItemProxy */;
 		};
-		D9751D7F2FC83B4300DD01BB /* PBXTargetDependency */ = {
+		D9CA135B2FCC559C008F6E13 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 769F45442F7F12210004EA85 /* NurseryConnect */;
-			targetProxy = D9751D7E2FC83B4300DD01BB /* PBXContainerItemProxy */;
+			targetProxy = D9CA135A2FCC559C008F6E13 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -779,7 +783,7 @@
 			};
 			name = Release;
 		};
-		D9751D812FC83B4300DD01BB /* Debug */ = {
+		D9CA135C2FCC559D008F6E13 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -800,7 +804,7 @@
 			};
 			name = Debug;
 		};
-		D9751D822FC83B4300DD01BB /* Release */ = {
+		D9CA135D2FCC559D008F6E13 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -869,11 +873,11 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		D9751D802FC83B4300DD01BB /* Build configuration list for PBXNativeTarget "NurseryConnectTests" */ = {
+		D9CA135E2FCC559D008F6E13 /* Build configuration list for PBXNativeTarget "NurseryConnectTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				D9751D812FC83B4300DD01BB /* Debug */,
-				D9751D822FC83B4300DD01BB /* Release */,
+				D9CA135C2FCC559D008F6E13 /* Debug */,
+				D9CA135D2FCC559D008F6E13 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

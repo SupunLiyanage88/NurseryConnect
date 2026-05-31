@@ -2,7 +2,7 @@
 //  WatchConnectivityManager.swift
 //  NurseryConnectWatch
 //
-//  Created by Copilot.
+//  Created by Supun Hemarathne on 5/29/26.
 //
 
 #if os(watchOS)
@@ -31,6 +31,7 @@ final class WatchConnectivityManager: NSObject, ObservableObject {
 
     private let session: WCSession?
     private let decoder = JSONDecoder()
+    private let isUITesting = ProcessInfo.processInfo.arguments.contains("ui-testing")
 
     override init() {
         if WCSession.isSupported() {
@@ -40,10 +41,22 @@ final class WatchConnectivityManager: NSObject, ObservableObject {
         }
         super.init()
         session?.delegate = self
-        session?.activate()
+        if isUITesting {
+            childStatuses = Self.sampleStatuses()
+        } else {
+            session?.activate()
+        }
     }
 
     func requestStatus() {
+        if isUITesting {
+            return
+        }
+
+        if isLoading {
+            return
+        }
+
         guard let session else {
             errorMessage = "WatchConnectivity not available."
             return
@@ -110,6 +123,31 @@ final class WatchConnectivityManager: NSObject, ObservableObject {
         } catch {
             errorMessage = "Unable to read status."
         }
+    }
+
+    private static func sampleStatuses() -> [ChildStatus] {
+        [
+            ChildStatus(
+                id: UUID(),
+                childName: "Ava",
+                isAtNursery: true,
+                currentMood: "Happy",
+                lastMealDisplay: "Pasta - Most",
+                hasUnreadIncident: false,
+                arrivalTimeDisplay: "08:45",
+                lastUpdatedTimeAgo: "1m"
+            ),
+            ChildStatus(
+                id: UUID(),
+                childName: "Liam",
+                isAtNursery: true,
+                currentMood: "Neutral",
+                lastMealDisplay: "Fruit - Half",
+                hasUnreadIncident: true,
+                arrivalTimeDisplay: "08:40",
+                lastUpdatedTimeAgo: "3m"
+            )
+        ]
     }
 }
 

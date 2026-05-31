@@ -2,7 +2,7 @@
 //  NurseryConnectWatchApp.swift
 //  NurseryConnectWatch
 //
-//  Created by Copilot.
+//  Created by Supun Liyanage on 5/29/26.
 //
 
 #if os(watchOS)
