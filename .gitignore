@@ -1,0 +1,40 @@
+# Xcode
+*.xcuserstate
+*.xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+*.xcworkspace/xcuserdata/
+*.xcworkspace/xcshareddata/swiftpm/Package.resolved
+*.xcworkspace/xcshareddata/swiftpm/.swiftpm/
+DerivedData/
+
+# Swift Package Manager
+.build/
+Packages/
+
+# SwiftPM Xcode build artifacts
+.swiftpm/xcode/package.xcworkspace/
+.swiftpm/xcode/xcuserdata/
+
+# CocoaPods
+Pods/
+
+# Carthage
+Carthage/Build/
+
+# fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+fastlane/test_output/
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+
+# Swap/temporary files
+*.swp
+*.swo
+*~
