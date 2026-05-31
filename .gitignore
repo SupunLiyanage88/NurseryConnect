@@ -38,3 +38,11 @@ fastlane/test_output/
 *.swp
 *.swo
 *~
+
+# Xcode user data
+*.xcuserdatad/
+*.xcuserstate
+xcuserdata/
+
+# Test plans 
+*.xctestplan
