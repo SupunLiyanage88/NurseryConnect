@@ -19,228 +19,101 @@ struct MockDataPreloader {
         
         print("Preloading mock data...")
         
-        // Create a child (Emma)
-        let emma = Child(
-            name: "Emma Johnson",
+        // Create two new children (Sophie and Ethan) with entries for yesterday and today
+        let sophie = Child(
+            name: "Sophie Clarke",
             dateOfBirth: Calendar.current.date(byAdding: .year, value: -3, to: Date())!,
-            parentName: "Dantha Munaweera",
+            parentName: "Parent One",
             profileImageName: "person.circle.fill"
         )
-        modelContext.insert(emma)
-        
-        // Today's diary entries
-        let now = Date()
+        modelContext.insert(sophie)
+
+        let ethan = Child(
+            name: "Ethan Roberts",
+            dateOfBirth: Calendar.current.date(byAdding: .year, value: -4, to: Date())!,
+            parentName: "Parent Two",
+            profileImageName: "person.circle.fill"
+        )
+        modelContext.insert(ethan)
+
+        // Create entries for yesterday and today for both children
         let calendar = Calendar.current
-        
-        // Arrival
-        let arrival = DiaryEntry(
+        let now = Date()
+        let yesterday = calendar.date(byAdding: .day, value: -1, to: now)!
+
+        // Sophie - yesterday
+        let sophieArrivalYesterday = DiaryEntry(
+            timestamp: calendar.date(bySettingHour: 8, minute: 20, second: 0, of: yesterday)!,
+            type: .arrival,
+            notes: "Sophie arrived yesterday morning"
+        )
+        sophieArrivalYesterday.child = sophie
+        sophie.diaryEntries.append(sophieArrivalYesterday)
+
+        let sophieWellbeingYesterday = DiaryEntry(
+            timestamp: calendar.date(bySettingHour: 11, minute: 10, second: 0, of: yesterday)!,
+            type: .wellbeing,
+            notes: "Wellbeing check"
+        )
+        sophieWellbeingYesterday.child = sophie
+        sophieWellbeingYesterday.mood = .happy
+        sophie.diaryEntries.append(sophieWellbeingYesterday)
+
+        // Sophie - today
+        let sophieArrivalToday = DiaryEntry(
+            timestamp: calendar.date(bySettingHour: 8, minute: 25, second: 0, of: now)!,
+            type: .arrival,
+            notes: "Sophie arrived today"
+        )
+        sophieArrivalToday.child = sophie
+        sophie.diaryEntries.append(sophieArrivalToday)
+
+        let sophieWellbeingToday = DiaryEntry(
+            timestamp: calendar.date(bySettingHour: 11, minute: 5, second: 0, of: now)!,
+            type: .wellbeing,
+            notes: "Midday wellbeing check"
+        )
+        sophieWellbeingToday.child = sophie
+        sophieWellbeingToday.mood = .veryHappy
+        sophie.diaryEntries.append(sophieWellbeingToday)
+
+        // Ethan - yesterday
+        let ethanArrivalYesterday = DiaryEntry(
+            timestamp: calendar.date(bySettingHour: 8, minute: 15, second: 0, of: yesterday)!,
+            type: .arrival,
+            notes: "Ethan arrived yesterday"
+        )
+        ethanArrivalYesterday.child = ethan
+        ethan.diaryEntries.append(ethanArrivalYesterday)
+
+        let ethanWellbeingYesterday = DiaryEntry(
+            timestamp: calendar.date(bySettingHour: 11, minute: 20, second: 0, of: yesterday)!,
+            type: .wellbeing,
+            notes: "Wellbeing check"
+        )
+        ethanWellbeingYesterday.child = ethan
+        ethanWellbeingYesterday.mood = .neutral
+        ethan.diaryEntries.append(ethanWellbeingYesterday)
+
+        // Ethan - today
+        let ethanArrivalToday = DiaryEntry(
             timestamp: calendar.date(bySettingHour: 8, minute: 30, second: 0, of: now)!,
             type: .arrival,
-            notes: "Emma arrived happy and waved goodbye to Mum"
+            notes: "Ethan arrived today"
         )
-        arrival.child = emma
-        emma.diaryEntries.append(arrival)
-        
-        // Morning activity
-        let activity = DiaryEntry(
-            timestamp: calendar.date(bySettingHour: 9, minute: 15, second: 0, of: now)!,
-            type: .activity,
-            notes: "Enjoyed painting at the art table. Made a beautiful flower picture."
-        )
-        activity.child = emma
-        emma.diaryEntries.append(activity)
-        
-        // Morning snack
-        let snack = DiaryEntry(
-            timestamp: calendar.date(bySettingHour: 10, minute: 0, second: 0, of: now)!,
-            type: .meal,
-            notes: "Morning snack time"
-        )
-        snack.child = emma
-        snack.foodOffered = "Apple slices and rice cakes"
-        snack.portionConsumed = .most
-        emma.diaryEntries.append(snack)
-        
-        // Sleep
-        let sleep = DiaryEntry(
-            timestamp: calendar.date(bySettingHour: 12, minute: 30, second: 0, of: now)!,
-            type: .sleep,
-            notes: "Slept well after lunch"
-        )
-        sleep.child = emma
-        sleep.sleepStart = calendar.date(bySettingHour: 12, minute: 30, second: 0, of: now)
-        sleep.sleepEnd = calendar.date(bySettingHour: 14, minute: 15, second: 0, of: now)
-        emma.diaryEntries.append(sleep)
-        
-        // Lunch
-        let lunch = DiaryEntry(
-            timestamp: calendar.date(bySettingHour: 12, minute: 0, second: 0, of: now)!,
-            type: .meal,
-            notes: "Lunch time"
-        )
-        lunch.child = emma
-        lunch.foodOffered = "Chicken pasta with peas, followed by yoghurt"
-        lunch.portionConsumed = .most
-        emma.diaryEntries.append(lunch)
-        
-        // Nappy change
-        let nappy = DiaryEntry(
-            timestamp: calendar.date(bySettingHour: 9, minute: 45, second: 0, of: now)!,
-            type: .nappy,
-            notes: "Regular nappy change"
-        )
-        nappy.child = emma
-        nappy.nappyType = .wet
-        nappy.nappyConcerns = "None"
-        emma.diaryEntries.append(nappy)
-        
-        // Wellbeing check
-        let wellbeing = DiaryEntry(
-            timestamp: calendar.date(bySettingHour: 11, minute: 0, second: 0, of: now)!,
+        ethanArrivalToday.child = ethan
+        ethan.diaryEntries.append(ethanArrivalToday)
+
+        let ethanWellbeingToday = DiaryEntry(
+            timestamp: calendar.date(bySettingHour: 11, minute: 15, second: 0, of: now)!,
             type: .wellbeing,
-            notes: "Morning wellbeing check"
+            notes: "Midday wellbeing check"
         )
-        wellbeing.child = emma
-        wellbeing.mood = .veryHappy
-        emma.diaryEntries.append(wellbeing)
+        ethanWellbeingToday.child = ethan
+        ethanWellbeingToday.mood = .happy
+        ethan.diaryEntries.append(ethanWellbeingToday)
+
         
-        // Incident from yesterday
-        let yesterday = calendar.date(byAdding: .day, value: -1, to: now)!
-        let incident = Incident(
-            date: calendar.date(bySettingHour: 10, minute: 30, second: 0, of: yesterday)!,
-            category: .minorAccident,
-            incidentDescription: "Emma tripped while running in the playground. She fell on her hands and knees.",
-            actionTaken: "Staff comforted Emma, cleaned minor graze on knee with water and applied a cold compress. Parent notified immediately.",
-            witnesses: "Teaching Assistant (Maria)",
-            location: "Outdoor playground"
-        )
-        incident.child = emma
-        emma.incidents.append(incident)
-        
-        // Another older incident (already acknowledged)
-        let lastWeek = calendar.date(byAdding: .day, value: -7, to: now)!
-        let oldIncident = Incident(
-            date: calendar.date(bySettingHour: 14, minute: 15, second: 0, of: lastWeek)!,
-            category: .firstAid,
-            incidentDescription: "Emma got a small splinter in her finger during woodwork activity.",
-            actionTaken: "Splinter carefully removed with tweezers. Area cleaned and plaster applied.",
-            witnesses: "Room Leader",
-            location: "Creative area"
-        )
-        oldIncident.child = emma
-        oldIncident.isAcknowledged = true
-        oldIncident.acknowledgedDate = lastWeek
-        emma.incidents.append(oldIncident)
-
-        // Create another child (Liam)
-        let liam = Child(
-            name: "Liam Patel",
-            dateOfBirth: calendar.date(byAdding: .year, value: -4, to: now)!,
-            parentName: "Dantha Munaweera",
-            profileImageName: "person.circle.fill"
-        )
-        modelContext.insert(liam)
-
-        // Liam arrival
-        let liamArrival = DiaryEntry(
-            timestamp: calendar.date(bySettingHour: 8, minute: 10, second: 0, of: now)!,
-            type: .arrival,
-            notes: "Liam arrived cheerful and joined the morning welcome circle."
-        )
-        liamArrival.child = liam
-        liam.diaryEntries.append(liamArrival)
-
-        // Liam breakfast
-        let liamBreakfast = DiaryEntry(
-            timestamp: calendar.date(bySettingHour: 8, minute: 40, second: 0, of: now)!,
-            type: .meal,
-            notes: "Breakfast"
-        )
-        liamBreakfast.child = liam
-        liamBreakfast.foodOffered = "Porridge with banana and water"
-        liamBreakfast.portionConsumed = .all
-        liam.diaryEntries.append(liamBreakfast)
-
-        // Liam morning activity
-        let liamActivity1 = DiaryEntry(
-            timestamp: calendar.date(bySettingHour: 9, minute: 30, second: 0, of: now)!,
-            type: .activity,
-            notes: "Outdoor play session. Liam practiced balancing on the beam and played a chasing game with friends."
-        )
-        liamActivity1.child = liam
-        liam.diaryEntries.append(liamActivity1)
-
-        // Liam wellbeing
-        let liamWellbeing = DiaryEntry(
-            timestamp: calendar.date(bySettingHour: 10, minute: 15, second: 0, of: now)!,
-            type: .wellbeing,
-            notes: "Mid-morning check in"
-        )
-        liamWellbeing.child = liam
-        liamWellbeing.mood = .happy
-        liam.diaryEntries.append(liamWellbeing)
-
-        // Liam snack
-        let liamSnack = DiaryEntry(
-            timestamp: calendar.date(bySettingHour: 10, minute: 45, second: 0, of: now)!,
-            type: .meal,
-            notes: "Morning snack"
-        )
-        liamSnack.child = liam
-        liamSnack.foodOffered = "Yogurt and blueberries"
-        liamSnack.portionConsumed = .most
-        liam.diaryEntries.append(liamSnack)
-
-        // Liam nappy change
-        let liamNappy = DiaryEntry(
-            timestamp: calendar.date(bySettingHour: 11, minute: 20, second: 0, of: now)!,
-            type: .nappy,
-            notes: "Toilet visit and change"
-        )
-        liamNappy.child = liam
-        liamNappy.nappyType = .dry
-        liamNappy.nappyConcerns = "None"
-        liam.diaryEntries.append(liamNappy)
-
-        // Liam lunch
-        let liamLunch = DiaryEntry(
-            timestamp: calendar.date(bySettingHour: 12, minute: 5, second: 0, of: now)!,
-            type: .meal,
-            notes: "Lunch"
-        )
-        liamLunch.child = liam
-        liamLunch.foodOffered = "Vegetable curry with rice, cucumber sticks"
-        liamLunch.portionConsumed = .most
-        liam.diaryEntries.append(liamLunch)
-
-        // Liam sleep
-        let liamSleep = DiaryEntry(
-            timestamp: calendar.date(bySettingHour: 12, minute: 45, second: 0, of: now)!,
-            type: .sleep,
-            notes: "Rested calmly in the quiet room."
-        )
-        liamSleep.child = liam
-        liamSleep.sleepStart = calendar.date(bySettingHour: 12, minute: 45, second: 0, of: now)
-        liamSleep.sleepEnd = calendar.date(bySettingHour: 13, minute: 35, second: 0, of: now)
-        liam.diaryEntries.append(liamSleep)
-
-        // Liam afternoon activity
-        let liamActivity2 = DiaryEntry(
-            timestamp: calendar.date(bySettingHour: 14, minute: 20, second: 0, of: now)!,
-            type: .activity,
-            notes: "Story time and craft. Liam chose the dinosaur book and completed a paper collage."
-        )
-        liamActivity2.child = liam
-        liam.diaryEntries.append(liamActivity2)
-
-        // Liam departure
-        let liamDeparture = DiaryEntry(
-            timestamp: calendar.date(bySettingHour: 16, minute: 30, second: 0, of: now)!,
-            type: .departure,
-            notes: "Liam left with dad and waved goodbye to the group."
-        )
-        liamDeparture.child = liam
-        liam.diaryEntries.append(liamDeparture)
 
         // Create another child (Li) with a full week of entries
         let li = Child(
